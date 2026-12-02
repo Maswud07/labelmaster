@@ -60,7 +60,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     : 'opacity-0';
 
   return (
-    <div className="relative w-full h-[280px] sm:h-[310px] xl:h-[340px] 2xl:h-[380px] rounded-xl overflow-hidden bg-[#0a0e17] border border-slate-800 shadow-md group">
+    <div className="relative w-full h-[240px] sm:h-[270px] xl:h-[300px] 2xl:h-[350px] rounded-xl overflow-hidden bg-[#0a0e17] border border-slate-800 shadow-md group">
       {/* Visual Canvas Representation */}
       {type === 'road' ? (
         /* Road Facing Dashcam Feed */

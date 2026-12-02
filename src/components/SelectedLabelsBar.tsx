@@ -278,11 +278,11 @@ export const SelectedLabelsBar: React.FC<SelectedLabelsBarProps> = ({
     });
   }
 
-  if (driverOptions.smokingDistracted === 'Smoking') {
+  if (driverOptions.smokingDistracted && driverOptions.smokingDistracted !== 'N/A') {
     selectedItems.push({
       id: 'driver-smokingDistracted',
-      category: 'Smoking Distraction',
-      value: 'Smoking',
+      category: 'Smoking',
+      value: driverOptions.smokingDistracted,
       theme: 'rose',
       icon: Cigarette,
       onDismiss: () => setDriverOptions(prev => ({ ...prev, smokingDistracted: 'N/A' }))
@@ -323,6 +323,18 @@ export const SelectedLabelsBar: React.FC<SelectedLabelsBarProps> = ({
       theme: 'rose',
       icon: ShieldAlert,
       onDismiss: () => setDriverOptions(prev => ({ ...prev, passengerSeatbelt: 'Fastened' }))
+    });
+  }
+
+  // Middle Passenger Seatbelt
+  if (driverOptions.middlePassengerSeatbelt === 'No Fastened') {
+    selectedItems.push({
+      id: 'middle-passenger-seatbelt',
+      category: 'Middle Passenger Seatbelt',
+      value: 'Middle Passenger Seatbelt: No Fastened',
+      theme: 'rose',
+      icon: ShieldAlert,
+      onDismiss: () => setDriverOptions(prev => ({ ...prev, middlePassengerSeatbelt: 'Fastened' }))
     });
   }
 

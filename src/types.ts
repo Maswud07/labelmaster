@@ -89,11 +89,12 @@ export interface DriverOptionsState {
     drinking: boolean;
     otherObjectInHand: boolean;
   };
-  smokingDistracted: 'Smoking' | 'N/A';
+  smokingDistracted: 'Smoking' | 'E-Vape' | 'Cigarette' | 'N/A';
   cellphoneDistracted: 'Holding Phone' | 'Looking at Phone' | 'Talking on Phone' | 'N/A';
   cameraLensCovered: 'Covered' | 'N/A';
   driverSeatbelt: 'No Fastened' | 'Fastened';
   passengerSeatbelt: 'No Fastened' | 'Fastened';
+  middlePassengerSeatbelt: 'No Fastened' | 'Fastened';
   uniformNonCompliance: 'Not wearing' | 'Wearing';
   wrongCameraPosition: 'Wrong Position' | 'N/A';
   cameraPartiallyObstructed: 'Partially Obstructed' | 'N/A';

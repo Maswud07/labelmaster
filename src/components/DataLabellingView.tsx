@@ -49,6 +49,7 @@ const defaultDriverOptions: DriverOptionsState = {
   cameraLensCovered: 'N/A',
   driverSeatbelt: 'Fastened',
   passengerSeatbelt: 'Fastened',
+  middlePassengerSeatbelt: 'Fastened',
   uniformNonCompliance: 'Wearing',
   wrongCameraPosition: 'N/A',
   cameraPartiallyObstructed: 'N/A',

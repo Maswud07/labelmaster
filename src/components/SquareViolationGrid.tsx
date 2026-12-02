@@ -16,6 +16,7 @@ import {
   Smartphone,
   Eye,
   Cigarette,
+  Cloud,
   Utensils,
   Coffee,
   Hand,
@@ -73,7 +74,7 @@ const ViolationTile: React.FC<ViolationTileProps> = ({
         type="button"
         onClick={onClick}
         aria-pressed={isActive}
-        className={`w-full h-full min-h-[34px] sm:min-h-[36px] p-1 px-1.5 rounded-lg border-2 text-left flex flex-col justify-between transition-all duration-150 select-none cursor-pointer ${
+        className={`w-full h-full min-h-[30px] sm:min-h-[32px] py-0.5 px-1.5 rounded-lg border-2 text-left flex flex-col justify-between transition-all duration-150 select-none cursor-pointer ${
           isActive
             ? 'bg-red-600 border-red-600 text-white shadow-md ring-1 ring-red-300 scale-[1.01] z-10'
             : `${t.bg} ${t.border} ${t.hoverBorder} ${t.text} shadow-2xs hover:shadow-xs`
@@ -133,10 +134,12 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
 
   const isDriverSeatbeltActive = driverOptions.driverSeatbelt === 'No Fastened';
   const isPassengerSeatbeltActive = driverOptions.passengerSeatbelt === 'No Fastened';
+  const isMiddlePassengerSeatbeltActive = driverOptions.middlePassengerSeatbelt === 'No Fastened';
   const isHoldingPhoneActive = driverOptions.cellphoneDistracted === 'Holding Phone';
   const isLookingPhoneActive = driverOptions.cellphoneDistracted === 'Looking at Phone';
   const isTalkingPhoneActive = driverOptions.cellphoneDistracted === 'Talking on Phone';
-  const isSmokingActive = driverOptions.smokingDistracted === 'Smoking';
+  const isEVapeActive = driverOptions.smokingDistracted === 'E-Vape';
+  const isCigaretteActive = driverOptions.smokingDistracted === 'Cigarette';
   const isLookingDownActive = driverOptions.distractedDriving.lookingDown;
   const isLookingAwayActive = driverOptions.distractedDriving.lookingAway;
   const isEatingActive = driverOptions.distractedDriving.eating;
@@ -175,12 +178,14 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
   const driverThemes = {
     driverSeatbelt: lightMintTheme,
     passengerSeatbelt: lightMintTheme,
+    middlePassengerSeatbelt: lightMintTheme,
     holdingPhone: lightMintTheme,
     lookingPhone: lightMintTheme,
     talkingPhone: lightMintTheme,
     lookingDown: lightMintTheme,
     lookingAway: lightMintTheme,
-    smoking: lightMintTheme,
+    eVape: lightMintTheme,
+    cigarette: lightMintTheme,
     eating: lightMintTheme,
     drinking: lightMintTheme,
     objectInHand: lightMintTheme,
@@ -196,7 +201,7 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 w-full">
       {/* Left Column: Road Violations (Directly under Road Facing Video) */}
-      <div className="bg-white border border-slate-200/90 rounded-xl p-2.5 shadow-2xs flex flex-col">
+      <div className="bg-white border border-slate-200/90 rounded-xl p-2 shadow-2xs flex flex-col">
         {/* Speed Limit Row + Eye-Catching Highlighted False Positive Button */}
         <div className="bg-slate-50/90 border border-slate-200 rounded-lg p-1.5 mb-1.5 flex flex-col gap-1">
           <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -243,11 +248,11 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
               className={`flex items-center gap-1.5 px-3 py-1 rounded-lg border-2 font-extrabold text-xs transition-all cursor-pointer shadow-xs shrink-0 ${
                 isFalsePositiveActive
                   ? 'bg-red-600 border-red-600 text-white ring-2 ring-red-300 scale-105 shadow-md'
-                  : 'bg-emerald-800 hover:bg-emerald-900 border-emerald-950 text-white ring-2 ring-emerald-400/60 shadow-sm'
+                  : 'bg-white hover:bg-emerald-50/50 border-emerald-700 text-emerald-900 ring-1 ring-emerald-200'
               }`}
               title="Mark as False Positive (Mathematical / Sensor event)"
             >
-              <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-white" />
+              <AlertTriangle className={`w-3.5 h-3.5 shrink-0 ${isFalsePositiveActive ? 'text-white' : 'text-emerald-700'}`} />
               <span className="tracking-wide">
                 {isFalsePositiveActive ? '✓ FALSE POSITIVE (YES)' : 'FALSE POSITIVE'}
               </span>
@@ -331,7 +336,7 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
         </div>
 
         {/* Dedicated Single Row: Camera Problem Group */}
-        <div className="bg-emerald-50/20 border-[1.5px] border-emerald-700/90 rounded-lg p-1.5">
+        <div className="bg-white border-[1.5px] border-emerald-700/90 rounded-lg p-1.5">
           <div className="flex items-center gap-1.5 mb-0.5 px-0.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">
@@ -370,10 +375,10 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
       </div>
 
       {/* Right Column: Driver Violations (Directly under Driver Facing Video) */}
-      <div className="bg-white border border-slate-200/90 rounded-xl p-2.5 shadow-2xs flex flex-col">
+      <div className="bg-white border border-slate-200/90 rounded-xl p-2 shadow-2xs flex flex-col">
         {/* Dedicated Single Row: Distracted Driving Group (5 events together) */}
-        <div className="bg-emerald-50/20 border-[1.5px] border-emerald-700/90 rounded-lg p-1.5 mb-1.5">
-          <div className="flex items-center gap-1.5 mb-1 px-0.5">
+        <div className="bg-white border-[1.5px] border-emerald-700/90 rounded-lg p-1 px-1.5 mb-1">
+          <div className="flex items-center gap-1.5 mb-0.5 px-0.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">
               Distracted Driving
@@ -467,103 +472,114 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
           </div>
         </div>
 
-        {/* Single Row: Cellphone Distracted Driving (3) + Seatbelt (2) side-by-side */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-1.5 mb-1.5">
-          {/* Cellphone Distracted Driving Group */}
-          <div className="md:col-span-3 bg-emerald-50/20 border-[1.5px] border-emerald-700/90 rounded-lg p-1.5">
-            <div className="flex items-center gap-1.5 mb-1 px-0.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">
-                Cellphone Distracted Driving
-              </span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-              {/* 1. Holding Phone */}
-              <ViolationTile
-                label="Holding Phone"
-                icon={Smartphone}
-                isActive={isHoldingPhoneActive}
-                onClick={() => {
-                  setDriverOptions(prev => ({
-                    ...prev,
-                    cellphoneDistracted: prev.cellphoneDistracted === 'Holding Phone' ? 'N/A' : 'Holding Phone'
-                  }));
-                }}
-                theme={driverThemes.holdingPhone}
-              />
-
-              {/* 2. Looking at Phone */}
-              <ViolationTile
-                label="Looking at Phone"
-                icon={Smartphone}
-                isActive={isLookingPhoneActive}
-                onClick={() => {
-                  setDriverOptions(prev => ({
-                    ...prev,
-                    cellphoneDistracted: prev.cellphoneDistracted === 'Looking at Phone' ? 'N/A' : 'Looking at Phone'
-                  }));
-                }}
-                theme={driverThemes.lookingPhone}
-              />
-
-              {/* 3. Talking on Phone */}
-              <ViolationTile
-                label="Talking on Phone"
-                icon={Smartphone}
-                isActive={isTalkingPhoneActive}
-                onClick={() => {
-                  setDriverOptions(prev => ({
-                    ...prev,
-                    cellphoneDistracted: prev.cellphoneDistracted === 'Talking on Phone' ? 'N/A' : 'Talking on Phone'
-                  }));
-                }}
-                theme={driverThemes.talkingPhone}
-              />
-            </div>
+        {/* Dedicated Single Row: Cellphone Distracted Driving Group */}
+        <div className="bg-white border-[1.5px] border-emerald-700/90 rounded-lg p-1 px-1.5 mb-1">
+          <div className="flex items-center gap-1.5 mb-0.5 px-0.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">
+              Cellphone Distracted Driving
+            </span>
           </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+            {/* 1. Holding Phone */}
+            <ViolationTile
+              label="Holding Phone"
+              icon={Smartphone}
+              isActive={isHoldingPhoneActive}
+              onClick={() => {
+                setDriverOptions(prev => ({
+                  ...prev,
+                  cellphoneDistracted: prev.cellphoneDistracted === 'Holding Phone' ? 'N/A' : 'Holding Phone'
+                }));
+              }}
+              theme={driverThemes.holdingPhone}
+            />
 
-          {/* Seatbelt Group */}
-          <div className="md:col-span-2 bg-emerald-50/20 border-[1.5px] border-emerald-700/90 rounded-lg p-1.5">
-            <div className="flex items-center gap-1.5 mb-1 px-0.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">
-                Seatbelt
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-1.5">
-              {/* 1. Driver Seatbelt */}
-              <ViolationTile
-                label="Driver Seatbelt"
-                icon={UserX}
-                isActive={isDriverSeatbeltActive}
-                onClick={() => {
-                  setDriverOptions(prev => ({
-                    ...prev,
-                    driverSeatbelt: prev.driverSeatbelt === 'No Fastened' ? 'Fastened' : 'No Fastened'
-                  }));
-                }}
-                theme={driverThemes.driverSeatbelt}
-              />
+            {/* 2. Looking at Phone */}
+            <ViolationTile
+              label="Looking at Phone"
+              icon={Smartphone}
+              isActive={isLookingPhoneActive}
+              onClick={() => {
+                setDriverOptions(prev => ({
+                  ...prev,
+                  cellphoneDistracted: prev.cellphoneDistracted === 'Looking at Phone' ? 'N/A' : 'Looking at Phone'
+                }));
+              }}
+              theme={driverThemes.lookingPhone}
+            />
 
-              {/* 2. Passenger Seatbelt */}
-              <ViolationTile
-                label="Passenger Seatbelt"
-                icon={UserX}
-                isActive={isPassengerSeatbeltActive}
-                onClick={() => {
-                  setDriverOptions(prev => ({
-                    ...prev,
-                    passengerSeatbelt: prev.passengerSeatbelt === 'No Fastened' ? 'Fastened' : 'No Fastened'
-                  }));
-                }}
-                theme={driverThemes.passengerSeatbelt}
-              />
-            </div>
+            {/* 3. Talking on Phone */}
+            <ViolationTile
+              label="Talking on Phone"
+              icon={Smartphone}
+              isActive={isTalkingPhoneActive}
+              onClick={() => {
+                setDriverOptions(prev => ({
+                  ...prev,
+                  cellphoneDistracted: prev.cellphoneDistracted === 'Talking on Phone' ? 'N/A' : 'Talking on Phone'
+                }));
+              }}
+              theme={driverThemes.talkingPhone}
+            />
+          </div>
+        </div>
+
+        {/* Dedicated New Row: Seatbelt Group (Driver, Passenger, Middle Passenger Seatbelt) */}
+        <div className="bg-white border-[1.5px] border-emerald-700/90 rounded-lg p-1 px-1.5 mb-1">
+          <div className="flex items-center gap-1.5 mb-0.5 px-0.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">
+              Seatbelt
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+            {/* 1. Driver Seatbelt */}
+            <ViolationTile
+              label="Driver Seatbelt"
+              icon={UserX}
+              isActive={isDriverSeatbeltActive}
+              onClick={() => {
+                setDriverOptions(prev => ({
+                  ...prev,
+                  driverSeatbelt: prev.driverSeatbelt === 'No Fastened' ? 'Fastened' : 'No Fastened'
+                }));
+              }}
+              theme={driverThemes.driverSeatbelt}
+            />
+
+            {/* 2. Passenger Seatbelt */}
+            <ViolationTile
+              label="Passenger Seatbelt"
+              icon={UserX}
+              isActive={isPassengerSeatbeltActive}
+              onClick={() => {
+                setDriverOptions(prev => ({
+                  ...prev,
+                  passengerSeatbelt: prev.passengerSeatbelt === 'No Fastened' ? 'Fastened' : 'No Fastened'
+                }));
+              }}
+              theme={driverThemes.passengerSeatbelt}
+            />
+
+            {/* 3. Middle Passenger Seatbelt */}
+            <ViolationTile
+              label="Middle Passenger Seatbelt"
+              icon={UserX}
+              isActive={isMiddlePassengerSeatbeltActive}
+              onClick={() => {
+                setDriverOptions(prev => ({
+                  ...prev,
+                  middlePassengerSeatbelt: prev.middlePassengerSeatbelt === 'No Fastened' ? 'Fastened' : 'No Fastened'
+                }));
+              }}
+              theme={driverThemes.middlePassengerSeatbelt}
+            />
           </div>
         </div>
 
         {/* Dedicated Single Row: Camera Problem Group */}
-        <div className="bg-emerald-50/20 border-[1.5px] border-emerald-700/90 rounded-lg p-1.5 mb-1.5">
+        <div className="bg-white border-[1.5px] border-emerald-700/90 rounded-lg p-1 px-1.5 mb-1">
           <div className="flex items-center gap-1.5 mb-0.5 px-0.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">
@@ -615,8 +631,47 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
           </div>
         </div>
 
-        {/* Last Row: Driver Fatigue, No Uniform, Smoking */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+        {/* Dedicated New Row: Smoking Group (E-Vape, Cigarette) */}
+        <div className="bg-white border-[1.5px] border-emerald-700/90 rounded-lg p-1 px-1.5 mb-1">
+          <div className="flex items-center gap-1.5 mb-0.5 px-0.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">
+              Smoking
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            {/* 1. E-Vape */}
+            <ViolationTile
+              label="E-Vape"
+              icon={Cloud}
+              isActive={isEVapeActive}
+              onClick={() => {
+                setDriverOptions(prev => ({
+                  ...prev,
+                  smokingDistracted: prev.smokingDistracted === 'E-Vape' ? 'N/A' : 'E-Vape'
+                }));
+              }}
+              theme={driverThemes.eVape}
+            />
+
+            {/* 2. Cigarette */}
+            <ViolationTile
+              label="Cigarette"
+              icon={Cigarette}
+              isActive={isCigaretteActive}
+              onClick={() => {
+                setDriverOptions(prev => ({
+                  ...prev,
+                  smokingDistracted: prev.smokingDistracted === 'Cigarette' ? 'N/A' : 'Cigarette'
+                }));
+              }}
+              theme={driverThemes.cigarette}
+            />
+          </div>
+        </div>
+
+        {/* Last Row: Driver Fatigue, No Uniform */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
           {/* 1. Driver Fatigue */}
           <ViolationTile
             label="Driver Fatigue"
@@ -643,20 +698,6 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
               }));
             }}
             theme={driverThemes.uniform}
-          />
-
-          {/* 3. Smoking */}
-          <ViolationTile
-            label="Smoking"
-            icon={Cigarette}
-            isActive={isSmokingActive}
-            onClick={() => {
-              setDriverOptions(prev => ({
-                ...prev,
-                smokingDistracted: prev.smokingDistracted === 'Smoking' ? 'N/A' : 'Smoking'
-              }));
-            }}
-            theme={driverThemes.smoking}
           />
         </div>
       </div>
