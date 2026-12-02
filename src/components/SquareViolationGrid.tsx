@@ -58,11 +58,11 @@ const ViolationTile: React.FC<ViolationTileProps> = ({
   theme
 }) => {
   const defaultTheme: TileTheme = {
-    bg: 'bg-slate-50/80',
-    border: 'border-slate-200',
-    text: 'text-slate-800',
-    icon: 'text-slate-600',
-    hoverBorder: 'hover:border-slate-300'
+    bg: 'bg-emerald-50/50',
+    border: 'border-emerald-200/80',
+    text: 'text-emerald-950',
+    icon: 'text-emerald-600',
+    hoverBorder: 'hover:border-emerald-300 hover:bg-emerald-50/90'
   };
 
   const t = theme || defaultTheme;
@@ -73,7 +73,7 @@ const ViolationTile: React.FC<ViolationTileProps> = ({
         type="button"
         onClick={onClick}
         aria-pressed={isActive}
-        className={`w-full h-full min-h-[36px] sm:min-h-[38px] p-1 px-1.5 rounded-lg border-2 text-left flex flex-col justify-between transition-all duration-150 select-none cursor-pointer ${
+        className={`w-full h-full min-h-[34px] sm:min-h-[36px] p-1 px-1.5 rounded-lg border-2 text-left flex flex-col justify-between transition-all duration-150 select-none cursor-pointer ${
           isActive
             ? 'bg-red-600 border-red-600 text-white shadow-md ring-1 ring-red-300 scale-[1.01] z-10'
             : `${t.bg} ${t.border} ${t.hoverBorder} ${t.text} shadow-2xs hover:shadow-xs`
@@ -148,40 +148,47 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
   const isDriverPosActive = driverOptions.wrongCameraPosition === 'Wrong Position';
   const isDriverObstructedActive = driverOptions.cameraPartiallyObstructed === 'Partially Obstructed';
 
-  // Very light color themes for Road Violations
-  const roadThemes = {
-    collision: { bg: 'bg-rose-50/80', border: 'border-rose-200/90', text: 'text-rose-950', icon: 'text-rose-600', hoverBorder: 'hover:border-rose-300' },
-    stopSign: { bg: 'bg-purple-50/80', border: 'border-purple-200/90', text: 'text-purple-950', icon: 'text-purple-600', hoverBorder: 'hover:border-purple-300' },
-    tailgating: { bg: 'bg-orange-50/80', border: 'border-orange-200/90', text: 'text-orange-950', icon: 'text-orange-600', hoverBorder: 'hover:border-orange-300' },
-    headlightsOff: { bg: 'bg-amber-50/80', border: 'border-amber-200/90', text: 'text-amber-950', icon: 'text-amber-600', hoverBorder: 'hover:border-amber-300' },
-    speedLimit: { bg: 'bg-emerald-50/80', border: 'border-emerald-200/90', text: 'text-emerald-950', icon: 'text-emerald-600', hoverBorder: 'hover:border-emerald-300' },
-    laneDrift: { bg: 'bg-amber-50/80', border: 'border-amber-200/90', text: 'text-amber-950', icon: 'text-amber-600', hoverBorder: 'hover:border-amber-300' },
-    rollover: { bg: 'bg-red-50/80', border: 'border-red-200/90', text: 'text-red-950', icon: 'text-red-600', hoverBorder: 'hover:border-red-300' },
-    forwardCollision: { bg: 'bg-yellow-50/80', border: 'border-yellow-200/90', text: 'text-yellow-950', icon: 'text-yellow-600', hoverBorder: 'hover:border-yellow-300' },
-    nearMiss: { bg: 'bg-pink-50/80', border: 'border-pink-200/90', text: 'text-pink-950', icon: 'text-pink-600', hoverBorder: 'hover:border-pink-300' },
-    lensCovered: { bg: 'bg-teal-50/80', border: 'border-teal-200/90', text: 'text-teal-950', icon: 'text-teal-600', hoverBorder: 'hover:border-teal-300' },
-    wrongPosition: { bg: 'bg-cyan-50/80', border: 'border-cyan-200/90', text: 'text-cyan-950', icon: 'text-cyan-600', hoverBorder: 'hover:border-cyan-300' },
-    obstructed: { bg: 'bg-blue-50/80', border: 'border-blue-200/90', text: 'text-blue-950', icon: 'text-blue-600', hoverBorder: 'hover:border-blue-300' }
+  // Uniform very light mint-emerald color theme for all Road and Driver events
+  const lightMintTheme: TileTheme = {
+    bg: 'bg-emerald-50/50',
+    border: 'border-emerald-200/80',
+    text: 'text-emerald-950',
+    icon: 'text-emerald-600',
+    hoverBorder: 'hover:border-emerald-300 hover:bg-emerald-50/90'
   };
 
-  // Very light color themes for Driver Violations
+  const roadThemes = {
+    collision: lightMintTheme,
+    stopSign: lightMintTheme,
+    tailgating: lightMintTheme,
+    headlightsOff: lightMintTheme,
+    speedLimit: lightMintTheme,
+    laneDrift: lightMintTheme,
+    rollover: lightMintTheme,
+    forwardCollision: lightMintTheme,
+    nearMiss: lightMintTheme,
+    lensCovered: lightMintTheme,
+    wrongPosition: lightMintTheme,
+    obstructed: lightMintTheme
+  };
+
   const driverThemes = {
-    driverSeatbelt: { bg: 'bg-sky-50/80', border: 'border-sky-300/90', text: 'text-sky-950', icon: 'text-sky-700', hoverBorder: 'hover:border-sky-400' },
-    passengerSeatbelt: { bg: 'bg-violet-50/80', border: 'border-violet-300/90', text: 'text-violet-950', icon: 'text-violet-700', hoverBorder: 'hover:border-violet-400' },
-    holdingPhone: { bg: 'bg-amber-50/80', border: 'border-amber-300/90', text: 'text-amber-950', icon: 'text-amber-600', hoverBorder: 'hover:border-amber-400' },
-    lookingPhone: { bg: 'bg-orange-50/80', border: 'border-orange-300/90', text: 'text-orange-950', icon: 'text-orange-600', hoverBorder: 'hover:border-orange-400' },
-    talkingPhone: { bg: 'bg-yellow-50/80', border: 'border-yellow-300/90', text: 'text-yellow-950', icon: 'text-yellow-600', hoverBorder: 'hover:border-yellow-400' },
-    lookingDown: { bg: 'bg-indigo-50/80', border: 'border-indigo-200/90', text: 'text-indigo-950', icon: 'text-indigo-600', hoverBorder: 'hover:border-indigo-300' },
-    lookingAway: { bg: 'bg-purple-50/80', border: 'border-purple-200/90', text: 'text-purple-950', icon: 'text-purple-600', hoverBorder: 'hover:border-purple-300' },
-    smoking: { bg: 'bg-rose-50/80', border: 'border-rose-300/90', text: 'text-rose-950', icon: 'text-rose-600', hoverBorder: 'hover:border-rose-400' },
-    eating: { bg: 'bg-emerald-50/80', border: 'border-emerald-200/90', text: 'text-emerald-950', icon: 'text-emerald-600', hoverBorder: 'hover:border-emerald-300' },
-    drinking: { bg: 'bg-cyan-50/80', border: 'border-cyan-200/90', text: 'text-cyan-950', icon: 'text-cyan-600', hoverBorder: 'hover:border-cyan-300' },
-    objectInHand: { bg: 'bg-amber-50/80', border: 'border-amber-200/90', text: 'text-amber-950', icon: 'text-amber-600', hoverBorder: 'hover:border-amber-300' },
-    fatigue: { bg: 'bg-fuchsia-50/80', border: 'border-fuchsia-200/90', text: 'text-fuchsia-950', icon: 'text-fuchsia-600', hoverBorder: 'hover:border-fuchsia-300' },
-    uniform: { bg: 'bg-slate-100/90', border: 'border-slate-300/90', text: 'text-slate-900', icon: 'text-slate-700', hoverBorder: 'hover:border-slate-400' },
-    lensCovered: { bg: 'bg-teal-50/80', border: 'border-teal-200/90', text: 'text-teal-950', icon: 'text-teal-600', hoverBorder: 'hover:border-teal-300' },
-    wrongPosition: { bg: 'bg-blue-50/80', border: 'border-blue-200/90', text: 'text-blue-950', icon: 'text-blue-600', hoverBorder: 'hover:border-blue-300' },
-    obstructed: { bg: 'bg-slate-50/80', border: 'border-slate-200/90', text: 'text-slate-800', icon: 'text-slate-600', hoverBorder: 'hover:border-slate-300' }
+    driverSeatbelt: lightMintTheme,
+    passengerSeatbelt: lightMintTheme,
+    holdingPhone: lightMintTheme,
+    lookingPhone: lightMintTheme,
+    talkingPhone: lightMintTheme,
+    lookingDown: lightMintTheme,
+    lookingAway: lightMintTheme,
+    smoking: lightMintTheme,
+    eating: lightMintTheme,
+    drinking: lightMintTheme,
+    objectInHand: lightMintTheme,
+    fatigue: lightMintTheme,
+    uniform: lightMintTheme,
+    lensCovered: lightMintTheme,
+    wrongPosition: lightMintTheme,
+    obstructed: lightMintTheme
   };
 
   const speedValues = ['20', '30', '40', '50', '60', '70', '80', '90', '100', '110', '120', '130', '140'];
@@ -210,7 +217,7 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
                     className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[11px] sm:text-xs font-extrabold transition-all border-2 cursor-pointer shrink-0 ${
                       isSelected
                         ? 'bg-red-600 border-red-600 text-white shadow-sm ring-2 ring-red-300 scale-105'
-                        : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 border-emerald-400/80 shadow-2xs'
+                        : 'bg-emerald-50/50 hover:bg-emerald-100/70 text-emerald-950 border-emerald-200/90 shadow-2xs'
                     }`}
                     title={`Speed Limit: ${spd} km/h`}
                   >
@@ -248,8 +255,8 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
           </div>
         </div>
 
-        {/* Road Side Events: All 11 events in one uniform 4-column grid (same size for all) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+        {/* Road Side Events: 8 Driving Violations (2 rows of 4) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-1.5">
           {/* 1. Stop Sign */}
           <ViolationTile
             label="Stop Sign"
@@ -321,43 +328,54 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
             onClick={() => toggleRoad('nearMiss', 'Near Miss')}
             theme={roadThemes.nearMiss}
           />
+        </div>
 
-          {/* 9. Lens Covered */}
-          <ViolationTile
-            label="Lens Covered"
-            icon={EyeOff}
-            isActive={isRoadLensActive}
-            onClick={() => toggleRoad('cameraLensCovered', 'Covered')}
-            theme={roadThemes.lensCovered}
-          />
+        {/* Dedicated Single Row: Camera Problem Group */}
+        <div className="bg-emerald-50/20 border-[1.5px] border-emerald-700/90 rounded-lg p-1.5">
+          <div className="flex items-center gap-1.5 mb-0.5 px-0.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">
+              Camera Problem
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+            {/* 9. Lens Covered */}
+            <ViolationTile
+              label="Lens Covered"
+              icon={EyeOff}
+              isActive={isRoadLensActive}
+              onClick={() => toggleRoad('cameraLensCovered', 'Covered')}
+              theme={roadThemes.lensCovered}
+            />
 
-          {/* 10. Wrong Position */}
-          <ViolationTile
-            label="Wrong Position"
-            icon={Camera}
-            isActive={isRoadPosActive}
-            onClick={() => toggleRoad('wrongCameraPosition', 'Wrong Position')}
-            theme={roadThemes.wrongPosition}
-          />
+            {/* 10. Wrong Position */}
+            <ViolationTile
+              label="Wrong Position"
+              icon={Camera}
+              isActive={isRoadPosActive}
+              onClick={() => toggleRoad('wrongCameraPosition', 'Wrong Position')}
+              theme={roadThemes.wrongPosition}
+            />
 
-          {/* 11. Partially Obstructed */}
-          <ViolationTile
-            label="Partially Obstructed"
-            icon={Minimize2}
-            isActive={isRoadObstructedActive}
-            onClick={() => toggleRoad('cameraPartiallyObstructed', 'Partially Obstructed')}
-            theme={roadThemes.obstructed}
-          />
+            {/* 11. Partially Obstructed */}
+            <ViolationTile
+              label="Partially Obstructed"
+              icon={Minimize2}
+              isActive={isRoadObstructedActive}
+              onClick={() => toggleRoad('cameraPartiallyObstructed', 'Partially Obstructed')}
+              theme={roadThemes.obstructed}
+            />
+          </div>
         </div>
       </div>
 
       {/* Right Column: Driver Violations (Directly under Driver Facing Video) */}
       <div className="bg-white border border-slate-200/90 rounded-xl p-2.5 shadow-2xs flex flex-col">
         {/* Dedicated Single Row: Distracted Driving Group (5 events together) */}
-        <div className="bg-indigo-50/45 border border-indigo-200/80 rounded-lg p-1.5 mb-1.5">
+        <div className="bg-emerald-50/20 border-[1.5px] border-emerald-700/90 rounded-lg p-1.5 mb-1.5">
           <div className="flex items-center gap-1.5 mb-1 px-0.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-950">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">
               Distracted Driving
             </span>
           </div>
@@ -449,90 +467,157 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
           </div>
         </div>
 
-        {/* Dedicated Single Row: Cellphone Distracted Driving Group (3 events together) */}
-        <div className="bg-emerald-50/45 border border-emerald-200/80 rounded-lg p-1.5 mb-1.5">
-          <div className="flex items-center gap-1.5 mb-1 px-0.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-950">
-              Cellphone Distracted Driving
+        {/* Single Row: Cellphone Distracted Driving (3) + Seatbelt (2) side-by-side */}
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-1.5 mb-1.5">
+          {/* Cellphone Distracted Driving Group */}
+          <div className="md:col-span-3 bg-emerald-50/20 border-[1.5px] border-emerald-700/90 rounded-lg p-1.5">
+            <div className="flex items-center gap-1.5 mb-1 px-0.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">
+                Cellphone Distracted Driving
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+              {/* 1. Holding Phone */}
+              <ViolationTile
+                label="Holding Phone"
+                icon={Smartphone}
+                isActive={isHoldingPhoneActive}
+                onClick={() => {
+                  setDriverOptions(prev => ({
+                    ...prev,
+                    cellphoneDistracted: prev.cellphoneDistracted === 'Holding Phone' ? 'N/A' : 'Holding Phone'
+                  }));
+                }}
+                theme={driverThemes.holdingPhone}
+              />
+
+              {/* 2. Looking at Phone */}
+              <ViolationTile
+                label="Looking at Phone"
+                icon={Smartphone}
+                isActive={isLookingPhoneActive}
+                onClick={() => {
+                  setDriverOptions(prev => ({
+                    ...prev,
+                    cellphoneDistracted: prev.cellphoneDistracted === 'Looking at Phone' ? 'N/A' : 'Looking at Phone'
+                  }));
+                }}
+                theme={driverThemes.lookingPhone}
+              />
+
+              {/* 3. Talking on Phone */}
+              <ViolationTile
+                label="Talking on Phone"
+                icon={Smartphone}
+                isActive={isTalkingPhoneActive}
+                onClick={() => {
+                  setDriverOptions(prev => ({
+                    ...prev,
+                    cellphoneDistracted: prev.cellphoneDistracted === 'Talking on Phone' ? 'N/A' : 'Talking on Phone'
+                  }));
+                }}
+                theme={driverThemes.talkingPhone}
+              />
+            </div>
+          </div>
+
+          {/* Seatbelt Group */}
+          <div className="md:col-span-2 bg-emerald-50/20 border-[1.5px] border-emerald-700/90 rounded-lg p-1.5">
+            <div className="flex items-center gap-1.5 mb-1 px-0.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">
+                Seatbelt
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              {/* 1. Driver Seatbelt */}
+              <ViolationTile
+                label="Driver Seatbelt"
+                icon={UserX}
+                isActive={isDriverSeatbeltActive}
+                onClick={() => {
+                  setDriverOptions(prev => ({
+                    ...prev,
+                    driverSeatbelt: prev.driverSeatbelt === 'No Fastened' ? 'Fastened' : 'No Fastened'
+                  }));
+                }}
+                theme={driverThemes.driverSeatbelt}
+              />
+
+              {/* 2. Passenger Seatbelt */}
+              <ViolationTile
+                label="Passenger Seatbelt"
+                icon={UserX}
+                isActive={isPassengerSeatbeltActive}
+                onClick={() => {
+                  setDriverOptions(prev => ({
+                    ...prev,
+                    passengerSeatbelt: prev.passengerSeatbelt === 'No Fastened' ? 'Fastened' : 'No Fastened'
+                  }));
+                }}
+                theme={driverThemes.passengerSeatbelt}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Dedicated Single Row: Camera Problem Group */}
+        <div className="bg-emerald-50/20 border-[1.5px] border-emerald-700/90 rounded-lg p-1.5 mb-1.5">
+          <div className="flex items-center gap-1.5 mb-0.5 px-0.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">
+              Camera Problem
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-            {/* 1. Holding Phone */}
+            {/* 1. Lens Covered */}
             <ViolationTile
-              label="Holding Phone"
-              icon={Smartphone}
-              isActive={isHoldingPhoneActive}
+              label="Lens Covered"
+              icon={EyeOff}
+              isActive={isDriverLensActive}
               onClick={() => {
                 setDriverOptions(prev => ({
                   ...prev,
-                  cellphoneDistracted: prev.cellphoneDistracted === 'Holding Phone' ? 'N/A' : 'Holding Phone'
+                  cameraLensCovered: prev.cameraLensCovered === 'Covered' ? 'N/A' : 'Covered'
                 }));
               }}
-              theme={driverThemes.holdingPhone}
+              theme={driverThemes.lensCovered}
             />
 
-            {/* 2. Looking at Phone */}
+            {/* 2. Wrong Camera Position */}
             <ViolationTile
-              label="Looking at Phone"
-              icon={Smartphone}
-              isActive={isLookingPhoneActive}
+              label="Wrong Position"
+              icon={Camera}
+              isActive={isDriverPosActive}
               onClick={() => {
                 setDriverOptions(prev => ({
                   ...prev,
-                  cellphoneDistracted: prev.cellphoneDistracted === 'Looking at Phone' ? 'N/A' : 'Looking at Phone'
+                  wrongCameraPosition: prev.wrongCameraPosition === 'Wrong Position' ? 'N/A' : 'Wrong Position'
                 }));
               }}
-              theme={driverThemes.lookingPhone}
+              theme={driverThemes.wrongPosition}
             />
 
-            {/* 3. Talking on Phone */}
+            {/* 3. Partially Obstructed */}
             <ViolationTile
-              label="Talking on Phone"
-              icon={Smartphone}
-              isActive={isTalkingPhoneActive}
+              label="Partially Obstructed"
+              icon={Minimize2}
+              isActive={isDriverObstructedActive}
               onClick={() => {
                 setDriverOptions(prev => ({
                   ...prev,
-                  cellphoneDistracted: prev.cellphoneDistracted === 'Talking on Phone' ? 'N/A' : 'Talking on Phone'
+                  cameraPartiallyObstructed: prev.cameraPartiallyObstructed === 'Partially Obstructed' ? 'N/A' : 'Partially Obstructed'
                 }));
               }}
-              theme={driverThemes.talkingPhone}
+              theme={driverThemes.obstructed}
             />
           </div>
         </div>
 
-        {/* 4-Column Grid for Remaining Driver Violations (8 tiles = 2 clean rows of 4) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-          {/* 1. Driver Seatbelt */}
-          <ViolationTile
-            label="Driver Seatbelt"
-            icon={UserX}
-            isActive={isDriverSeatbeltActive}
-            onClick={() => {
-              setDriverOptions(prev => ({
-                ...prev,
-                driverSeatbelt: prev.driverSeatbelt === 'No Fastened' ? 'Fastened' : 'No Fastened'
-              }));
-            }}
-            theme={driverThemes.driverSeatbelt}
-          />
-
-          {/* 2. Passenger Seatbelt */}
-          <ViolationTile
-            label="Passenger Seatbelt"
-            icon={UserX}
-            isActive={isPassengerSeatbeltActive}
-            onClick={() => {
-              setDriverOptions(prev => ({
-                ...prev,
-                passengerSeatbelt: prev.passengerSeatbelt === 'No Fastened' ? 'Fastened' : 'No Fastened'
-              }));
-            }}
-            theme={driverThemes.passengerSeatbelt}
-          />
-
-          {/* 3. Driver Fatigue */}
+        {/* Last Row: Driver Fatigue, No Uniform, Smoking */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+          {/* 1. Driver Fatigue */}
           <ViolationTile
             label="Driver Fatigue"
             icon={Bed}
@@ -546,7 +631,7 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
             theme={driverThemes.fatigue}
           />
 
-          {/* 4. Uniform Violation */}
+          {/* 2. Uniform Violation */}
           <ViolationTile
             label="No Uniform"
             icon={Shirt}
@@ -560,7 +645,7 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
             theme={driverThemes.uniform}
           />
 
-          {/* 5. Smoking */}
+          {/* 3. Smoking */}
           <ViolationTile
             label="Smoking"
             icon={Cigarette}
@@ -572,48 +657,6 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
               }));
             }}
             theme={driverThemes.smoking}
-          />
-
-          {/* 6. Lens Covered */}
-          <ViolationTile
-            label="Lens Covered"
-            icon={EyeOff}
-            isActive={isDriverLensActive}
-            onClick={() => {
-              setDriverOptions(prev => ({
-                ...prev,
-                cameraLensCovered: prev.cameraLensCovered === 'Covered' ? 'N/A' : 'Covered'
-              }));
-            }}
-            theme={driverThemes.lensCovered}
-          />
-
-          {/* 7. Wrong Camera Position */}
-          <ViolationTile
-            label="Wrong Position"
-            icon={Camera}
-            isActive={isDriverPosActive}
-            onClick={() => {
-              setDriverOptions(prev => ({
-                ...prev,
-                wrongCameraPosition: prev.wrongCameraPosition === 'Wrong Position' ? 'N/A' : 'Wrong Position'
-              }));
-            }}
-            theme={driverThemes.wrongPosition}
-          />
-
-          {/* 8. Partially Obstructed */}
-          <ViolationTile
-            label="Partially Obstructed"
-            icon={Minimize2}
-            isActive={isDriverObstructedActive}
-            onClick={() => {
-              setDriverOptions(prev => ({
-                ...prev,
-                cameraPartiallyObstructed: prev.cameraPartiallyObstructed === 'Partially Obstructed' ? 'N/A' : 'Partially Obstructed'
-              }));
-            }}
-            theme={driverThemes.obstructed}
           />
         </div>
       </div>
