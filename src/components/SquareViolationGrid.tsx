@@ -59,11 +59,11 @@ const ViolationTile: React.FC<ViolationTileProps> = ({
   theme
 }) => {
   const defaultTheme: TileTheme = {
-    bg: 'bg-emerald-50/50',
-    border: 'border-emerald-200/80',
+    bg: 'bg-white',
+    border: 'border-emerald-300',
     text: 'text-emerald-950',
     icon: 'text-emerald-600',
-    hoverBorder: 'hover:border-emerald-300 hover:bg-emerald-50/90'
+    hoverBorder: 'hover:border-emerald-500 hover:bg-white'
   };
 
   const t = theme || defaultTheme;
@@ -151,13 +151,13 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
   const isDriverPosActive = driverOptions.wrongCameraPosition === 'Wrong Position';
   const isDriverObstructedActive = driverOptions.cameraPartiallyObstructed === 'Partially Obstructed';
 
-  // Uniform very light mint-emerald color theme for all Road and Driver events
+  // Uniform pure white background with light green border for all Road and Driver events
   const lightMintTheme: TileTheme = {
-    bg: 'bg-emerald-50/50',
-    border: 'border-emerald-200/80',
+    bg: 'bg-white',
+    border: 'border-emerald-300',
     text: 'text-emerald-950',
     icon: 'text-emerald-600',
-    hoverBorder: 'hover:border-emerald-300 hover:bg-emerald-50/90'
+    hoverBorder: 'hover:border-emerald-500 hover:bg-white'
   };
 
   const roadThemes = {
@@ -203,7 +203,7 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
       {/* Left Column: Road Violations (Directly under Road Facing Video) */}
       <div className="bg-white border border-slate-200/90 rounded-xl p-2 shadow-2xs flex flex-col">
         {/* Speed Limit Row + Eye-Catching Highlighted False Positive Button */}
-        <div className="bg-slate-50/90 border border-slate-200 rounded-lg p-1.5 mb-1.5 flex flex-col gap-1">
+        <div className="bg-white border border-emerald-300 rounded-lg p-1.5 mb-1.5 flex flex-col gap-1">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             {/* Speed Limit Single Row of Speeds */}
             <div className="flex items-center gap-1.5 flex-wrap flex-1">
@@ -222,7 +222,7 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
                     className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[11px] sm:text-xs font-extrabold transition-all border-2 cursor-pointer shrink-0 ${
                       isSelected
                         ? 'bg-red-600 border-red-600 text-white shadow-sm ring-2 ring-red-300 scale-105'
-                        : 'bg-emerald-50/50 hover:bg-emerald-100/70 text-emerald-950 border-emerald-200/90 shadow-2xs'
+                        : 'bg-white hover:bg-white text-emerald-950 border-emerald-300 hover:border-emerald-500 shadow-2xs'
                     }`}
                     title={`Speed Limit: ${spd} km/h`}
                   >
@@ -248,7 +248,7 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
               className={`flex items-center gap-1.5 px-3 py-1 rounded-lg border-2 font-extrabold text-xs transition-all cursor-pointer shadow-xs shrink-0 ${
                 isFalsePositiveActive
                   ? 'bg-red-600 border-red-600 text-white ring-2 ring-red-300 scale-105 shadow-md'
-                  : 'bg-white hover:bg-emerald-50/50 border-emerald-700 text-emerald-900 ring-1 ring-emerald-200'
+                  : 'bg-white hover:bg-white border-emerald-700 hover:border-emerald-800 text-emerald-900'
               }`}
               title="Mark as False Positive (Mathematical / Sensor event)"
             >
