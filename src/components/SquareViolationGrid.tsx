@@ -236,20 +236,20 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
               )}
             </div>
 
-            {/* EYE-CATCHING HIGHLIGHTED FALSE POSITIVE BUTTON ("chokhe pore valo moto") */}
+            {/* HIGHLIGHTED FALSE POSITIVE BUTTON */}
             <button
               type="button"
               onClick={() => toggleRoad('falsePositive', 'False Positive')}
               className={`flex items-center gap-1.5 px-3 py-1 rounded-lg border-2 font-extrabold text-xs transition-all cursor-pointer shadow-xs shrink-0 ${
                 isFalsePositiveActive
                   ? 'bg-red-600 border-red-600 text-white ring-2 ring-red-300 scale-105 shadow-md'
-                  : 'bg-amber-100 hover:bg-amber-200 border-amber-400 text-amber-950 ring-2 ring-amber-300/70 animate-pulse'
+                  : 'bg-emerald-800 hover:bg-emerald-900 border-emerald-950 text-white ring-2 ring-emerald-400/60 shadow-sm'
               }`}
               title="Mark as False Positive (Mathematical / Sensor event)"
             >
-              <AlertTriangle className={`w-3.5 h-3.5 shrink-0 ${isFalsePositiveActive ? 'text-white' : 'text-amber-700'}`} />
+              <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-white" />
               <span className="tracking-wide">
-                {isFalsePositiveActive ? '✓ FALSE POSITIVE (YES)' : '⚠ FALSE POSITIVE'}
+                {isFalsePositiveActive ? '✓ FALSE POSITIVE (YES)' : 'FALSE POSITIVE'}
               </span>
             </button>
           </div>
