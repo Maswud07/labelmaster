@@ -60,10 +60,10 @@ const ViolationTile: React.FC<ViolationTileProps> = ({
 }) => {
   const defaultTheme: TileTheme = {
     bg: 'bg-white',
-    border: 'border-emerald-300',
+    border: 'border-emerald-200/60',
     text: 'text-emerald-950',
     icon: 'text-emerald-600',
-    hoverBorder: 'hover:border-emerald-500 hover:bg-white'
+    hoverBorder: 'hover:border-emerald-300 hover:bg-white'
   };
 
   const t = theme || defaultTheme;
@@ -74,10 +74,10 @@ const ViolationTile: React.FC<ViolationTileProps> = ({
         type="button"
         onClick={onClick}
         aria-pressed={isActive}
-        className={`w-full h-full min-h-[30px] sm:min-h-[32px] py-0.5 px-1.5 rounded-lg border-2 text-left flex flex-col justify-between transition-all duration-150 select-none cursor-pointer ${
+        className={`w-full h-full min-h-[30px] sm:min-h-[32px] py-0.5 px-1.5 rounded-lg border text-left flex flex-col justify-between transition-all duration-150 select-none cursor-pointer ${
           isActive
-            ? 'bg-red-600 border-red-600 text-white shadow-md ring-1 ring-red-300 scale-[1.01] z-10'
-            : `${t.bg} ${t.border} ${t.hoverBorder} ${t.text} shadow-2xs hover:shadow-xs`
+            ? 'bg-red-600 border-red-600 text-white shadow-md ring-2 ring-red-300 scale-[1.01] z-10'
+            : `${t.bg} ${t.border} ${t.hoverBorder} ${t.text}`
         }`}
       >
         <div className="flex items-center justify-between w-full mb-0.5">
@@ -151,13 +151,13 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
   const isDriverPosActive = driverOptions.wrongCameraPosition === 'Wrong Position';
   const isDriverObstructedActive = driverOptions.cameraPartiallyObstructed === 'Partially Obstructed';
 
-  // Uniform pure white background with light green border for all Road and Driver events
+  // Uniform pure white background with subtle, low-visibility light green border
   const lightMintTheme: TileTheme = {
     bg: 'bg-white',
-    border: 'border-emerald-300',
+    border: 'border-emerald-200/60',
     text: 'text-emerald-950',
     icon: 'text-emerald-600',
-    hoverBorder: 'hover:border-emerald-500 hover:bg-white'
+    hoverBorder: 'hover:border-emerald-300 hover:bg-white'
   };
 
   const roadThemes = {
@@ -203,7 +203,7 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
       {/* Left Column: Road Violations (Directly under Road Facing Video) */}
       <div className="bg-white border border-slate-200/90 rounded-xl p-2 shadow-2xs flex flex-col">
         {/* Speed Limit Row + Eye-Catching Highlighted False Positive Button */}
-        <div className="bg-white border border-emerald-300 rounded-lg p-1.5 mb-1.5 flex flex-col gap-1">
+        <div className="bg-white border border-emerald-200/60 rounded-lg p-1.5 mb-1.5 flex flex-col gap-1">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             {/* Speed Limit Single Row of Speeds */}
             <div className="flex items-center gap-1.5 flex-wrap flex-1">
@@ -219,10 +219,10 @@ export const SquareViolationGrid: React.FC<SquareViolationGridProps> = ({
                         speedLimit: prev.speedLimit === spd ? 'N/A' : spd
                       }));
                     }}
-                    className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[11px] sm:text-xs font-extrabold transition-all border-2 cursor-pointer shrink-0 ${
+                    className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[11px] sm:text-xs font-extrabold transition-all border cursor-pointer shrink-0 ${
                       isSelected
                         ? 'bg-red-600 border-red-600 text-white shadow-sm ring-2 ring-red-300 scale-105'
-                        : 'bg-white hover:bg-white text-emerald-950 border-emerald-300 hover:border-emerald-500 shadow-2xs'
+                        : 'bg-white hover:bg-white text-emerald-950 border-emerald-200/65 hover:border-emerald-300'
                     }`}
                     title={`Speed Limit: ${spd} km/h`}
                   >
